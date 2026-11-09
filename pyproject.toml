@@ -1,3 +1,8 @@
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "mle-data-pipeline-project"
 version = "0.1.0"
@@ -17,10 +22,26 @@ dev = [
 ]
 
 [tool.ty.environment]
-root = [".", "solution/src"]
+root = ["."]
 
 [tool.uv]
 required-version = ">=0.13.5"
 # Apply certificate fixes without adding unused runtime packages.
 # Prefect's server still uses FastAPI's removed min_items argument.
-constraint-dependencies = ["certifi>=2026.10.19", "pip>=26.2.2", "fastapi<0.155"]
+constraint-dependencies = [
+    "certifi>=2026.10.19",
+    "pip>=26.2.2",
+    "fastapi<0.155",
+]
+
+# Install the package from src/data_pipeline.
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# Restrict automatic test discovery to our implementation tests.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["solution"]

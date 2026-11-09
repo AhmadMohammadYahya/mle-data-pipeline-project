@@ -169,3 +169,9 @@ solution/data/raw/*
 solution/data/processed/*
 !solution/data/raw/.gitkeep
 !solution/data/processed/.gitkeep
+
+# Main project data files
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
